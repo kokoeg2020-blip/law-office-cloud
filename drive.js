@@ -46,3 +46,4 @@ function gout(){if(G.tok&&window.google)try{google.accounts.oauth2.revoke(G.tok)
 const _ps=PAGES.settings;PAGES.settings=()=>{const h=_ps();return h.replace(/<h1>الإعدادات<\/h1>/,'<h1>الإعدادات</h1>'+gcard())};
 window.addEventListener('online',()=>gsync(false));
 setTimeout(()=>gsync(false),1500);
+try{rerender()}catch(e){}
