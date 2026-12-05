@@ -25,7 +25,7 @@ async function gsync(interactive){
  try{
   const m=GM();let f=await gfind('db.json');
   if(!f){const o=await gup('db.json',new Blob([JSON.stringify(DB)],{type:'application/json'}));GMset({dbId:o.id,remoteMod:o.modifiedTime,dirty:0})}
-  else if(f.modifiedTime===m.remoteMod&&m.dbId===f.id){if(m.dirty){const o=await gup('db.json',new Blob([JSON.stringify(DB)],{type:'application/json'}),f.id);GMset({remoteMod:o.modifiedTime,dirty:0})}}
+  else if(f.modifiedTime===m.remoteMod&&m.dbId===f.id&&(!isEmptyDB(DB)||m.dirty)){if(m.dirty){const o=await gup('db.json',new Blob([JSON.stringify(DB)],{type:'application/json'}),f.id);GMset({remoteMod:o.modifiedTime,dirty:0})}}
   else{ /* النسخة السحابية تغيّرت أو جهاز جديد */
    const remote=JSON.parse(await (await gdl(f.id)).text());
    let useRemote=true;

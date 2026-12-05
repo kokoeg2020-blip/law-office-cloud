@@ -1,4 +1,4 @@
-const V='lawc-v3';
+const V='lawc-v4';
 const FILES=['./','./index.html','./drive.js','./manifest.json','./icon-192.png','./icon-512.png','cairo-ar.woff2','cairo-lat.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
